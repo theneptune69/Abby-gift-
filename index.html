@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Merry Christmas, Abby</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="orb orb-blush"></div>
+    <div class="orb orb-copper"></div>
+    <div class="orb orb-gold"></div>
+    <div id="shimmer-layer" class="shimmer-layer"></div>
+  </div>
+
+  <div id="perfect-layer" class="perfect-layer" aria-hidden="true"></div>
+
+  <main class="app-shell">
+    <!-- 1. INTRO / WELCOME SCREEN -->
+    <section id="screen-intro" class="screen is-active" aria-label="Welcome letter">
+      <article class="card letter-card">
+        <div class="ornament-row">
+          <span class="swatch-dot"></span>
+          <span class="eyebrow">Atelier Holiday Note</span>
+          <span class="swatch-dot"></span>
+        </div>
+
+        <h1 class="display-title">Merry Christmas, Abby — my favorite work of art.</h1>
+
+        <div class="letter-body">
+          <p>
+            Even when you leave my long texts on “seen” and don’t always notice every ounce of effort
+            behind them, I never resent you for it—I keep my promise and never give up on you. I’m
+            honest enough to know the gap between us: you’re an angel—sweet, pretty, and effortlessly
+            hot—while I’m just an ugly, decent idiot pervert guy who still wants to show up for you
+            with real respect. Watching you as a hair colour designer is its own kind of magic; you
+            turn light, pigment, and patience into quiet confidence for everyone in your chair.
+          </p>
+          <p class="holiday-blessing">
+            Wishing you soft mornings, vibrant days, zero burnout, and lasting warmth for you and
+            your world this Christmas.
+          </p>
+        </div>
+
+        <div class="actions-center">
+          <button type="button" class="btn btn-primary" data-go="hub">
+            Enter when you’re ready
+          </button>
+        </div>
+      </article>
+    </section>
+
+    <!-- 2. TWO-GIFT HUB -->
+    <section id="screen-hub" class="screen" aria-label="Two gifts for Abby">
+      <div class="section-header">
+        <p class="eyebrow">No Pressure · Your Pace</p>
+        <h2 class="display-title">Two gifts for Abby</h2>
+        <p class="subtitle">
+          Both are here whenever you feel like opening them—no rush, no expectations.
+        </p>
+      </div>
+
+      <div class="gift-grid">
+        <button id="gift-card-1" type="button" class="gift-box is-glowing" data-open-gate="1">
+          <span class="gift-ribbon-v" aria-hidden="true"></span>
+          <span class="gift-ribbon-h" aria-hidden="true"></span>
+          <span class="gift-badge" id="badge-1">Open first</span>
+          <span class="gift-title">GIFT 1</span>
+          <span class="gift-desc">Three frames &amp; colorist compliments</span>
+        </button>
+
+        <button id="gift-card-2" type="button" class="gift-box" data-open-gate="2">
+          <span class="gift-ribbon-v" aria-hidden="true"></span>
+          <span class="gift-ribbon-h" aria-hidden="true"></span>
+          <span class="gift-badge" id="badge-2">Waiting softly</span>
+          <span class="gift-title">GIFT 2</span>
+          <span class="gift-desc">Vinyl sanctuary &amp; Golden Hour</span>
+        </button>
+      </div>
+
+      <div class="closing-strip card">
+        <div class="closing-copy">
+          <p class="closing-heading">Warmest wishes for the season, Abby.</p>
+          <p class="closing-sub">
+            Still keeping my promise, always rooting for your peace and your craft.
+          </p>
+        </div>
+
+        <button id="perfect-shower-btn" type="button" class="dino-btn">
+          <span class="dino-badge" aria-hidden="true">✦</span>
+          <span>come to dinosours Pretty rude abby</span>
+        </button>
+      </div>
+
+      <div class="actions-center">
+        <button type="button" class="btn btn-ghost" data-go="intro">Back to letter</button>
+      </div>
+    </section>
+
+    <!-- QUESTION GATE MODAL -->
+    <div id="gate-overlay" class="gate-overlay" role="dialog" aria-modal="true" aria-labelledby="gate-question">
+      <div class="card gate-card">
+        <button id="gate-close" type="button" class="gate-close" aria-label="Close question">✕</button>
+        <p class="eyebrow">Quiet Unlock</p>
+        <h3 id="gate-question" class="gate-title"></h3>
+
+        <form id="gate-form" class="gate-form">
+          <input
+            id="gate-input"
+            type="text"
+            class="gate-input"
+            placeholder="Type your answer…"
+            autocomplete="off"
+          />
+          <div class="gate-actions">
+            <button type="submit" class="btn btn-primary">Submit</button>
+            <button type="button" id="gate-skip" class="btn-link">Skip / keep private</button>
+          </div>
+        </form>
+        <p id="gate-feedback" class="gate-feedback" role="status"></p>
+      </div>
+    </div>
+
+    <!-- 3. GIFT 1: 3-PHOTO COMPLIMENT GALLERY -->
+    <section id="screen-gift-1" class="screen" aria-label="Gift 1 Gallery">
+      <div class="section-header">
+        <p class="eyebrow">Gift 1 · Unwrapped</p>
+        <h2 class="display-title">Three frames of Abby</h2>
+        <p id="answer-note-1" class="subtitle subtle-note"></p>
+      </div>
+
+      <div class="gallery-grid">
+        <figure class="photo-card card">
+          <div class="photo-frame">
+            <img
+              src="abby-1.jpg"
+              alt="Abby portrait highlighting her sweetness"
+              onerror="handleMediaFallback(this, 'Abby · Frame 01 (abby-1.jpg)')"
+            />
+          </div>
+          <figcaption>
+            <span class="tag">Sweetness</span>
+            <p>
+              Even in a quiet glance, your sweetness disarms everything—angelic without ever trying.
+            </p>
+          </figcaption>
+        </figure>
+
+        <figure class="photo-card card">
+          <div class="photo-frame">
+            <img
+              src="abby-2.jpg"
+              alt="Abby portrait highlighting her hair colour artistry"
+              onerror="handleMediaFallback(this, 'Abby · Frame 02 (abby-2.jpg)')"
+            />
+          </div>
+          <figcaption>
+            <span class="tag">Artistry &amp; Beauty</span>
+            <p>
+              You understand undertones and light better than anyone, and somehow your own glow still
+              steals the frame.
+            </p>
+          </figcaption>
+        </figure>
+
+        <figure class="photo-card card">
+          <div class="photo-frame">
+            <img
+              src="abby-3.jpg"
+              alt="Abby portrait highlighting her effortless presence"
+              onerror="handleMediaFallback(this, 'Abby · Frame 03 (abby-3.jpg)')"
+            />
+          </div>
+          <figcaption>
+            <span class="tag">Effortlessly Hot</span>
+            <p>
+              Pretty is one thing, but the way you carry yourself is effortlessly hot—unforgettable
+              in every shade.
+            </p>
+          </figcaption>
+        </figure>
+      </div>
+
+      <div class="actions-center">
+        <button type="button" class="btn btn-primary" data-back-gift="1">Back to Gifts</button>
+      </div>
+    </section>
+
+    <!-- 4. GIFT 2: VINYL / MUSIC PLAYER SANCTUARY -->
+    <section id="screen-gift-2" class="screen" aria-label="Gift 2 Music Sanctuary">
+      <div class="section-header">
+        <p class="eyebrow">Gift 2 · Unwrapped</p>
+        <h2 class="display-title">Studio unwind</h2>
+        <p id="answer-note-2" class="subtitle subtle-note"></p>
+      </div>
+
+      <div class="card player-layout">
+        <div class="vinyl-wrap">
+          <div id="vinyl-disc" class="vinyl-disc" aria-hidden="true">
+            <div class="vinyl-label">
+              <span>ABBY</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="player-controls">
+          <p class="eyebrow">Now Playing</p>
+          <h3 class="track-title">Golden Hour (abby-song.mp3)</h3>
+          <p class="track-sub">Warm balayage lounge mix</p>
+
+          <audio id="abby-audio" src="abby-song.mp3" preload="metadata"></audio>
+
+          <div class="transport-row">
+            <button id="play-toggle" type="button" class="btn btn-primary">Play</button>
+            <span id="time-display" class="time-display">0:00 / 0:00</span>
+          </div>
+
+          <label class="slider-group">
+            <span>Seek</span>
+            <input id="seek-slider" type="range" min="0" max="100" value="0" step="0.1" />
+          </label>
+
+          <label class="slider-group">
+            <span>Volume</span>
+            <input id="volume-slider" type="range" min="0" max="1" value="0.7" step="0.01" />
+          </label>
+
+          <p id="audio-status" class="audio-status"></p>
+        </div>
+      </div>
+
+      <div class="card reflection-card">
+        <p class="reflection-text">
+          After long salon hours on your feet—mixing formulas, lifting tones, and taking care of
+          everyone else—you deserve real rest, unhurried quiet, and zero guilt for stepping off
+          the clock.
+        </p>
+      </div>
+
+      <div class="actions-center">
+        <button type="button" class="btn btn-primary" data-back-gift="2">Back to Gifts</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
